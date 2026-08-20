@@ -13,6 +13,7 @@ export class LoginComponent {
   loginForm: FormGroup;
   errorMessage: string = '';
   isLoading: boolean = false;
+  isLeaving: boolean = false;
   showPassword: boolean = false;
 
   constructor(
@@ -38,13 +39,22 @@ export class LoginComponent {
     this.authService.login(this.loginForm.value).subscribe({
       next: () => {
         this.isLoading = false;
-        const role = this.authService.getUserRole();
-        this.router.navigate([`/${role?.toLowerCase() ?? 'user'}/dashboard`]);
+        this.playDeparture();
       },
       error: (err) => {
         this.isLoading = false;
         this.errorMessage = err.error?.message || 'Email ou mot de passe incorrect.';
       }
     });
+  }
+
+  // Micro-animation de départ : le livre s'ouvre, les pages tournent,
+  // puis navigation vers le dashboard (~650 ms, ne bloque pas la requête
+  // HTTP qui est déjà terminée à ce stade).
+  private playDeparture(): void {
+    const role = this.authService.getUserRole();
+    const target = `/${role?.toLowerCase() ?? 'user'}/dashboard`;
+    this.isLeaving = true;
+    setTimeout(() => this.router.navigate([target]), 650);
   }
 }

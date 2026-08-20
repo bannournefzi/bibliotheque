@@ -1,5 +1,19 @@
 <app-library-background></app-library-background>
 
+<div class="book-intro" aria-hidden="true">
+  <div class="book-intro__glow"></div>
+  <div class="book-intro__book">
+    <div class="book-intro__cover book-intro__cover--left"></div>
+    <div class="book-intro__pages">
+      <span class="book-intro__page book-intro__page--1"></span>
+      <span class="book-intro__page book-intro__page--2"></span>
+      <span class="book-intro__page book-intro__page--3"></span>
+    </div>
+    <div class="book-intro__cover book-intro__cover--right"></div>
+  </div>
+  <div class="book-intro__shadow"></div>
+</div>
+
 <div class="auth-container">
   <div class="auth-card">
     <div class="auth-brand">
@@ -69,5 +83,14 @@
         <a routerLink="/two-factor">Vérification en deux étapes (démo)</a>
       </p>
     </form>
+  </div>
+</div>
+
+<div class="login-transition" *ngIf="isLeaving" aria-hidden="true">
+  <div class="login-transition__book">
+    <div class="login-transition__cover login-transition__cover--left"></div>
+    <div class="login-transition__page login-transition__page--2"></div>
+    <div class="login-transition__page login-transition__page--1"></div>
+    <div class="login-transition__cover login-transition__cover--right"></div>
   </div>
 </div>
