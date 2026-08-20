@@ -1,0 +1,875 @@
+// ============================================================
+// Variables et mixins partagés — thème "Bibliothèque numérique"
+// Palette : encre / bleu nuit / ivoire / or patiné
+// ============================================================
+
+// --- Couleurs (dashboards — ne pas renommer) ---
+$color-ivory: #faf7f1;            // blanc cassé (texte sur fond sombre)
+$color-paper: #FCF9F3;            // papier (carte d'authentification)
+$color-charcoal: #2b2a28;         // gris anthracite (texte)
+$color-charcoal-light: #5c5a56;   // gris secondaire
+$color-wine: #6b1f2a;             // bordeaux (accent, reliure)
+$color-wine-dark: #521720;        // bordeaux foncé (hover)
+$color-forest: #1f4d3b;           // vert foncé (accent alternatif)
+$color-gold: #b08d57;             // doré sobre
+$color-white: #ffffff;
+$color-border: #ddd5c5;           // bordures fines
+$color-error: #b3261e;
+$color-success: #1f6b3a;
+
+// --- Couleurs (thème authentification) ---
+$color-ink: #131A24;              // encre (fond profond)
+$color-navy: #16202E;             // bleu nuit
+$color-navy-soft: #1E2A3C;        // bleu nuit adouci (boutons, reliures)
+$color-navy-deep: #0C1118;        // bleu nuit très profond
+$color-mist: #9AA3AE;             // gris brume (texte secondaire sur fond sombre)
+$color-gold-soft: #C2A46C;        // or patiné (accents)
+$color-gold-strong: #8A7350;      // or foncé (liens)
+$color-gold-line: #CBB489;        // or clair (filets)
+$color-text: #2B2B2B;             // texte principal (cartes claires)
+$color-text-soft: #6B6B66;        // texte secondaire (cartes claires)
+$color-error-soft: #F7E7E5;       // fond alerte erreur
+$color-error-line: #E3B8B4;       // bordure alerte erreur
+$color-success-soft: #E9F2EC;     // fond alerte succès
+$color-success-line: #BFD9C8;     // bordure alerte succès
+$color-accent: #2563eb;           // bleu classique (boutons principaux)
+$color-accent-dark: #1d4ed8;      // bleu foncé (hover)
+$color-accent-soft: #EFF4FF;      // bleu très clair (fond)
+
+// --- Typographies ---
+$font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+$font-sans: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+
+// --- Espacements ---
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2.5rem;
+$spacing-xl: 4rem;
+
+// --- Rayons & ombres ---
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$shadow-card: 0 14px 40px -12px rgba(8, 12, 18, 0.45);
+$shadow-card-hover: 0 12px 32px rgba(43, 42, 40, 0.16);
+$shadow-btn: 0 10px 20px -8px rgba(8, 12, 18, 0.5);
+$shadow-btn-gold: 0 12px 24px -8px rgba(194, 164, 108, 0.35);
+$shadow-book: 0 6px 12px -4px rgba(0, 0, 0, 0.55);
+
+// --- Durées & courbes ---
+$dur-fast: 160ms;
+$dur-med: 320ms;
+$dur-slow: 700ms;
+$ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+// --- Points de rupture ---
+$bp-sm: 480px;
+$bp-md: 768px;
+
+// --- Rayonnage décoratif (couleurs de reliures) ---
+$book-colors: (
+  '#2A3850', '#33455F', '#233042', '#3E5170', '#1F2B3B',
+  '#5A5F68', '#70757E', '#4A4F58', '#878C94',
+  '#8A7350', '#A08A63', '#77613F',
+  '#6E3B33', '#7E4A3F', '#8C5B4E',
+  '#2E4A48', '#3B5C59', '#42645E'
+);
+
+// Mixin : anneau de focus élégant
+@mixin focus-ring {
+  outline: none;
+  border-color: $color-gold-soft;
+  box-shadow: 0 0 0 3px rgba(194, 164, 108, 0.35);
+}
+
+// Mixin : mise en page complète des pages d'authentification
+// (login, register, forgot-password, reset-password, activate-account)
+// La scène "bibliothèque" est fournie par <app-library-background>.
+@mixin auth-page {
+  .auth-container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: $spacing-md;
+  }
+
+  .auth-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    background: $color-paper;
+    border: 1px solid $color-border;
+    border-top: 3px solid $color-gold-soft;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-card;
+    padding: $spacing-lg $spacing-md;
+    animation: auth-fade-up 0.55s $ease-out both;
+
+    @media (max-width: $bp-sm) {
+      padding: $spacing-md $spacing-sm;
+      border-radius: $radius-md;
+    }
+  }
+
+  .auth-brand {
+    text-align: center;
+    margin-bottom: $spacing-md;
+
+    &__icon {
+      color: $color-gold-soft;
+      margin-bottom: $spacing-xs;
+
+      svg {
+        filter: drop-shadow(0 6px 10px rgba(90, 74, 42, 0.35));
+      }
+    }
+
+    h1 {
+      font-family: $font-serif;
+      font-weight: 600;
+      font-size: 1.85rem;
+      color: $color-text;
+    }
+
+    p {
+      color: $color-text-soft;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+  }
+
+  .form-group {
+    position: relative;
+    margin-bottom: $spacing-sm;
+    padding-top: 4px;
+
+    label {
+      position: absolute;
+      top: 18px;
+      left: 0;
+      color: $color-text-soft;
+      font-size: 0.95rem;
+      font-weight: 400;
+      pointer-events: none;
+      transform-origin: left center;
+      transition: transform $dur-med $ease-out, color $dur-med $ease-out;
+    }
+
+    input[type='text'],
+    input[type='email'],
+    input[type='password'] {
+      width: 100%;
+      padding: 14px 40px 12px 0;
+      border: 0;
+      border-bottom: 1px solid $color-border;
+      border-radius: 0;
+      background: transparent;
+      font-family: $font-sans;
+      font-size: 0.98rem;
+      color: $color-text;
+      transition: border-color $dur-med $ease-soft;
+
+      &::placeholder {
+        color: transparent;
+      }
+
+      &:hover {
+        border-color: darken($color-border, 12%);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: $color-gold-soft;
+        box-shadow: 0 1px 0 0 $color-gold-soft;
+      }
+
+      &:focus-visible {
+        @include focus-ring;
+      }
+
+      // Label flottant
+      &:not(:placeholder-shown) + label,
+      &:focus + label {
+        transform: translateY(-2.05em) scale(0.8);
+        color: $color-gold-strong;
+      }
+    }
+
+    .error {
+      display: block;
+      color: $color-error;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      animation: auth-alert-in $dur-med $ease-out;
+    }
+
+    .hint {
+      display: block;
+      color: $color-text-soft;
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+
+    // Toggle de visibilité du mot de passe
+    .field-toggle {
+      position: absolute;
+      right: 0;
+      top: 13px;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      background: transparent;
+      color: $color-text-soft;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: color $dur-fast $ease-soft;
+
+      &:hover {
+        color: $color-text;
+      }
+
+      &:focus-visible {
+        @include focus-ring;
+      }
+
+      svg {
+        transition: transform $dur-med $ease-out, opacity $dur-fast $ease-soft;
+      }
+
+      .icon-hidden {
+        position: absolute;
+        opacity: 0;
+        transform: scale(0.6);
+      }
+
+      &[aria-pressed='true'] {
+        .icon-shown  { opacity: 0; transform: scale(0.6); }
+        .icon-hidden { opacity: 1; transform: scale(1); }
+      }
+    }
+
+    // Case à cocher (CGU)
+    &.terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding-top: 0;
+      font-size: 0.85rem;
+      color: $color-text-soft;
+      cursor: pointer;
+
+      label {
+        position: static;
+        transform: none;
+        color: inherit;
+        font-size: inherit;
+        font-weight: 400;
+      }
+
+      input[type='checkbox'] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+        flex: 0 0 auto;
+        border: 1px solid $color-border;
+        border-radius: 5px;
+        background: $color-white;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: border-color $dur-fast, background $dur-fast;
+
+        &::after {
+          content: '';
+          width: 9px;
+          height: 5px;
+          border-left: 2px solid $color-white;
+          border-bottom: 2px solid $color-white;
+          transform: rotate(-45deg) scale(0);
+          transition: transform $dur-med $ease-out;
+        }
+
+        &:checked {
+          background: $color-navy-soft;
+          border-color: $color-navy-soft;
+
+          &::after {
+            transform: rotate(-45deg) scale(1);
+          }
+        }
+
+        &:focus-visible {
+          @include focus-ring;
+        }
+      }
+
+      a {
+        color: $color-gold-strong;
+      }
+    }
+  }
+
+  // Variante : champs "statiques" (date, téléphone, sélecteur de région)
+  // pour les saisies non compatibles avec l'étiquette flottante.
+  .form-group--static {
+    position: relative;
+    margin-bottom: $spacing-sm;
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: $color-gold-strong;
+      margin-bottom: 6px;
+    }
+
+    input[type='date'],
+    input[type='tel'],
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid $color-border;
+      border-radius: $radius-sm;
+      background: $color-white;
+      font-family: $font-sans;
+      font-size: 0.95rem;
+      color: $color-text;
+      transition: border-color $dur-med $ease-soft;
+
+      &:focus {
+        outline: none;
+        border-color: $color-gold-soft;
+        box-shadow: 0 0 0 3px rgba(194, 164, 108, 0.25);
+      }
+
+      &:focus-visible {
+        @include focus-ring;
+      }
+    }
+
+    // Téléphone avec préfixe +216 non modifiable
+    .phone-prefix {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid $color-border;
+      border-radius: $radius-sm;
+      background: $color-white;
+      overflow: hidden;
+      transition: border-color $dur-med $ease-soft;
+
+      &:focus-within {
+        border-color: $color-gold-soft;
+        box-shadow: 0 0 0 3px rgba(194, 164, 108, 0.25);
+      }
+
+      span {
+        display: grid;
+        place-items: center;
+        padding: 0 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: $color-text-soft;
+        background: #f3efe6;
+        border-right: 1px solid $color-border;
+      }
+
+      input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+
+        &:focus,
+        &:focus-visible {
+          box-shadow: none;
+        }
+      }
+    }
+
+    .error {
+      display: block;
+      color: $color-error;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      animation: auth-alert-in $dur-med $ease-out;
+    }
+  }
+
+  .btn-accent {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: $spacing-sm;
+    background: $color-navy-soft;
+    color: $color-ivory;
+    border: 1px solid $color-gold-line;
+    border-radius: $radius-sm;
+    font-family: $font-sans;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: $shadow-btn;
+    transition: transform $dur-fast $ease-out, box-shadow $dur-med $ease-out,
+      background $dur-med $ease-out;
+
+    &:hover:not(:disabled) {
+      background: #23344C;
+      transform: translateY(-2px);
+      box-shadow: $shadow-btn-gold;
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    // Chargeur "dos de livre"
+    .book-loader {
+      position: relative;
+      width: 30px;
+      height: 20px;
+
+      span {
+        position: absolute;
+        inset: 0;
+        border-radius: 2px;
+        background: currentColor;
+        opacity: 0.85;
+        transform-origin: left center;
+        animation: auth-page-turn 1.15s $ease-out infinite;
+
+        &:nth-child(2) {
+          animation-delay: 0.28s;
+          opacity: 0.5;
+        }
+      }
+    }
+  }
+
+  .message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border-radius: $radius-sm;
+    padding: 12px 14px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    margin-top: $spacing-sm;
+    animation: auth-alert-in $dur-med $ease-out;
+
+    svg {
+      flex: 0 0 auto;
+      margin-top: 1px;
+    }
+  }
+
+  .message.error {
+    color: #8F3F35;
+    background: $color-error-soft;
+    border: 1px solid $color-error-line;
+
+    svg { color: $color-error; }
+  }
+
+  .message.success {
+    color: #3F6B4F;
+    background: $color-success-soft;
+    border: 1px solid $color-success-line;
+
+    svg {
+      color: $color-success;
+      animation: auth-check-pop $dur-med $ease-out;
+    }
+  }
+
+  .link {
+    margin-top: $spacing-sm;
+    text-align: center;
+    font-size: 0.9rem;
+    color: $color-text-soft;
+
+    a {
+      color: $color-gold-strong;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  // --- Animation d'entrée de la carte ---
+  @keyframes auth-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes auth-alert-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes auth-page-turn {
+    0%   { transform: scaleX(0); transform-origin: left center; }
+    50%  { transform: scaleX(1); transform-origin: left center; }
+    55%  { transform: scaleX(1); transform-origin: right center; }
+    100% { transform: scaleX(0); transform-origin: right center; }
+  }
+
+  @keyframes auth-check-pop {
+    0%   { transform: scale(0); }
+    70%  { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+}
+
+// Mixin : layout partagé des espaces connectés (navbar + sidebar + contenu)
+// Inclu dans AdminLayoutComponent et UserLayoutComponent uniquement ;
+// les pages enfants (rendues dans <router-outlet>) ont leurs propres styles.
+@mixin app-layout {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: $color-white;
+    color: $color-charcoal;
+  }
+
+  // --- Navbar ---
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-sm;
+    height: 60px;
+    padding: 0 $spacing-md;
+    background: $color-white;
+    border-bottom: 1px solid $color-border;
+
+    &__brand {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+    }
+
+    &__icon {
+      color: $color-gold;
+    }
+
+    &__title {
+      font-family: $font-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    &__user {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+    }
+
+    &__role {
+      font-size: 0.75rem;
+      color: $color-gold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    &__name {
+      font-size: 0.9rem;
+      color: $color-charcoal-light;
+    }
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+      align-items: flex-start;
+      height: auto;
+      padding: $spacing-sm;
+      gap: $spacing-xs;
+    }
+  }
+
+  .btn-logout {
+    padding: 8px 14px;
+    background: $color-white;
+    color: $color-charcoal;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    font-family: $font-sans;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      background: $color-error-soft;
+      border-color: $color-error-line;
+      color: $color-error;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  // --- Corps : sidebar + contenu ---
+  .layout__body {
+    display: flex;
+    flex: 1;
+  }
+
+  .sidebar {
+    flex: 0 0 230px;
+    padding: $spacing-sm 0;
+    background: #f5f5f7;
+    border-right: 1px solid $color-border;
+
+    &__section {
+      display: block;
+      padding: $spacing-md $spacing-md 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: $color-charcoal-light;
+    }
+
+    &__item {
+      display: block;
+      padding: 10px $spacing-md;
+      color: $color-charcoal-light;
+      font-size: 0.92rem;
+      border-left: 3px solid transparent;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.04);
+        color: $color-charcoal;
+      }
+
+      &.is-active {
+        background: $color-white;
+        border-left-color: $color-gold;
+        color: $color-charcoal;
+        font-weight: 600;
+      }
+
+      &--soon {
+        opacity: 0.55;
+        cursor: default;
+
+        &:hover {
+          background: none;
+          color: $color-charcoal-light;
+        }
+      }
+    }
+
+    @media (max-width: 640px) {
+      flex-basis: 100%;
+      border-right: none;
+      border-bottom: 1px solid $color-border;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: $spacing-sm;
+
+      &__section {
+        display: none;
+      }
+
+      &__item {
+        border-left: none;
+        border-radius: $radius-sm;
+        padding: 8px 14px;
+
+        &.is-active {
+          background: $color-accent-soft;
+          border-left: none;
+        }
+      }
+    }
+  }
+
+  .layout__content {
+    flex: 1;
+    min-width: 0;
+    padding: $spacing-lg;
+    background: $color-white;
+  }
+}
+
+// Mixin : header commun aux dashboards
+@mixin app-header {
+  .app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-md;
+    background: $color-charcoal;
+    color: $color-ivory;
+    box-shadow: 0 2px 8px rgba(43, 42, 40, 0.25);
+
+    &__brand {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+    }
+
+    &__icon {
+      color: $color-gold;
+    }
+
+    &__title {
+      font-family: $font-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    &__actions {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+    }
+
+    &__role {
+      font-size: 0.85rem;
+      color: $color-gold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 480px) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .btn-logout {
+    padding: 8px 16px;
+    background: transparent;
+    color: $color-ivory;
+    border: 1px solid $color-gold;
+    border-radius: $radius-sm;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: $color-gold;
+      color: $color-charcoal;
+    }
+  }
+
+  .dashboard-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: $spacing-lg $spacing-md;
+  }
+
+  .welcome-card {
+    background: linear-gradient(135deg, $color-charcoal, #3d3b38);
+    color: $color-ivory;
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-lg;
+    box-shadow: $shadow-card;
+
+    h1 {
+      color: $color-ivory;
+      font-size: 1.8rem;
+      margin-bottom: $spacing-xs;
+    }
+
+    p {
+      color: rgba(250, 247, 241, 0.85);
+    }
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: $spacing-md;
+  }
+
+  .info-card {
+    background: $color-white;
+    border-radius: $radius-md;
+    padding: $spacing-md;
+    box-shadow: $shadow-card;
+    border-left: 4px solid $color-wine;
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: $spacing-xs;
+    }
+
+    p {
+      font-size: 0.92rem;
+      color: $color-charcoal-light;
+    }
+  }
+
+  .message {
+    border-radius: $radius-sm;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    margin-bottom: $spacing-sm;
+  }
+
+  .message.error {
+    background: rgba(179, 38, 30, 0.08);
+    color: $color-error;
+    border: 1px solid rgba(179, 38, 30, 0.2);
+  }
+}

@@ -1,0 +1,80 @@
+// ============================================================
+// Design tokens — "Bibliothèque numérique"
+// ============================================================
+
+// Couleurs
+$color-ink: #131A24;              // presque noir bleuté (texte, surfaces sombres)
+$color-navy: #16202E;             // navy profond (fond de scène)
+$color-navy-soft: #1E2A3C;        // navy secondaire (surfaces)
+$color-navy-line: #2A3A52;        // lignes / rayonnage
+$color-ivory: #F6F1E7;            // blanc cassé
+$color-paper: #FCF9F3;            // carte
+$color-mist: #9AA3AE;             // gris chaud (texte secondaire)
+$color-gold: #C2A46C;             // or discret (accent)
+$color-gold-strong: #D4B87F;
+$color-gold-line: rgba(194, 164, 108, 0.35);
+$color-error: #B4574E;            // brique atténuée
+$color-error-soft: #F6ECE9;
+$color-error-line: #E4C8C2;
+$color-success: #6F9A7E;          // sauge
+$color-success-soft: #EEF4EF;
+$color-success-line: #D2E2D7;
+$color-text: #2B333F;             // texte sur carte
+$color-text-soft: #6B7280;
+$color-border: #E5DECF;           // bordures carte
+
+// Couleurs des dos de livres (désaturées)
+$book-colors: (
+  #2A3850, #33455F, #233042, #3E5170, #1F2B3B,
+  #5A5F68, #70757E, #4A4F58, #878C94,
+  #8A7350, #A08A63, #77613F,
+  #6E3B33, #7E4A3F, #8C5B4E,
+  #2E4A48, #3B5C59, #42645E
+);
+
+// Typographie
+$font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+$font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+// Espacements
+$sp-1: 0.5rem;
+$sp-2: 1rem;
+$sp-3: 1.5rem;
+$sp-4: 2.5rem;
+$sp-5: 4rem;
+
+// Rayons
+$r-sm: 6px;
+$r-md: 10px;
+$r-lg: 18px;
+
+// Ombres
+$shadow-card: 0 30px 70px -24px rgba(5, 9, 15, 0.55), 0 10px 24px -12px rgba(5, 9, 15, 0.35);
+$shadow-btn: 0 10px 22px -10px rgba(16, 22, 32, 0.55);
+$shadow-btn-gold: 0 12px 26px -10px rgba(194, 164, 108, 0.45);
+$shadow-book: 0 6px 14px -6px rgba(5, 9, 15, 0.5);
+
+// Mouvement
+$dur-fast: 160ms;
+$dur-med: 320ms;
+$dur-slow: 700ms;
+$ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+$ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+// Breakpoints
+$bp-sm: 640px;
+$bp-md: 900px;
+$bp-lg: 1280px;
+
+// Helpers
+@mixin focus-ring {
+  outline: 2px solid $color-gold-strong;
+  outline-offset: 2px;
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

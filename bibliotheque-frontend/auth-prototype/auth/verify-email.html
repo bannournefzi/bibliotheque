@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vérification de l'email — Bibliothèque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+  <div class="auth-scene" aria-hidden="true">
+    <div class="auth-scene__glow"></div>
+    <div class="auth-scene__dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="auth-scene__vignette"></div>
+  </div>
+
+  <main class="auth-wrap">
+    <section class="auth-card fade-up" aria-labelledby="verify-title">
+      <div class="auth-brand">
+        <span class="auth-brand__mark">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </span>
+        <h1 id="verify-title">Vérifiez votre email</h1>
+      </div>
+
+      <div class="verify-state">
+        <p>Un lien d'activation a été envoyé à</p>
+        <p class="verify-state__email" id="verify-email">vous@exemple.fr</p>
+        <div class="auth-status" aria-live="polite"></div>
+        <p class="resend">
+          <span>Vous n'avez rien reçu ?</span>
+          <button type="button" id="resend-link" aria-label="Renvoyer l'email d'activation">Renvoyer</button>
+          <span class="resend__count" id="resend-count" aria-live="polite"></span>
+        </p>
+        <p class="auth-footer">
+          <a href="login.html">← Retour à la connexion</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/animations.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

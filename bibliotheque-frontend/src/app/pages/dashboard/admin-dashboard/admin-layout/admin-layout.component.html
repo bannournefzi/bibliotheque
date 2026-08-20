@@ -1,0 +1,37 @@
+<div class="layout">
+  <header class="navbar">
+    <div class="navbar__brand">
+      <svg class="navbar__icon" width="26" height="26" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 6c-1.8-1.4-4.2-2-7-2v14c2.8 0 5.2.6 7 2 1.8-1.4 4.2-2 7-2V4c-2.8 0-5.2.6-7 2z"/>
+        <path d="M12 6v14"/>
+      </svg>
+      <span class="navbar__title">Bibliothèque</span>
+    </div>
+    <div class="navbar__user">
+      <span class="navbar__role">Administrateur</span>
+      <span class="navbar__name">{{ userEmail || 'Utilisateur' }}</span>
+      <button class="btn-logout" type="button" (click)="logout()">Déconnexion</button>
+    </div>
+  </header>
+
+  <div class="layout__body">
+    <aside class="sidebar">
+      <nav>
+        <a class="sidebar__item" routerLink="dashboard" routerLinkActive="is-active"
+           [routerLinkActiveOptions]="{ exact: true }">Tableau de bord</a>
+        <a class="sidebar__item" routerLink="users" routerLinkActive="is-active">Gestion utilisateurs</a>
+
+        <span class="sidebar__section">Livres</span>
+        <a class="sidebar__item" routerLink="books" routerLinkActive="is-active">Gestion des livres</a>
+
+        <span class="sidebar__section">Emprunts</span>
+        <span class="sidebar__item sidebar__item--soon">Prêts en cours (bientôt)</span>
+      </nav>
+    </aside>
+
+    <main class="layout__content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

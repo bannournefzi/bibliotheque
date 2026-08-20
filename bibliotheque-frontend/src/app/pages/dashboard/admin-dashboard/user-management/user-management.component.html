@@ -1,0 +1,183 @@
+<div class="page">
+  <div class="page__header">
+    <div>
+      <h1>Gestion des utilisateurs</h1>
+      <p class="page__subtitle">Créez, modifiez et supprimez les comptes de la bibliothèque.</p>
+    </div>
+    <button class="btn-primary" type="button" (click)="openCreateModal()">Ajouter un utilisateur</button>
+  </div>
+
+  <div class="message error" *ngIf="errorMessage" role="alert">
+    {{ errorMessage }}
+  </div>
+  <div class="message success" *ngIf="successMessage" role="status">
+    {{ successMessage }}
+  </div>
+
+  <div class="toolbar">
+    <input class="toolbar__search" type="search" placeholder="Rechercher par nom ou email…"
+           [(ngModel)]="searchTerm" (input)="applyFilter()" aria-label="Rechercher un utilisateur" />
+  </div>
+
+  <p class="table-hint" *ngIf="isLoading">Chargement…</p>
+
+  <div class="table-card" *ngIf="!isLoading">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Rôle</th>
+          <th>Statut</th>
+          <th>Créé le</th>
+          <th class="table__actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let user of filteredUsers">
+        <tr>
+          <td>
+            <button class="btn-detail" type="button"
+                    [attr.aria-expanded]="expandedUserId === user.id"
+                    (click)="toggleDetails(user.id)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                   [class.chevron-open]="expandedUserId === user.id">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+              {{ user.firstname }} {{ user.lastname }}
+            </button>
+          </td>
+          <td>{{ user.email }}</td>
+          <td><span class="role-badge" [class.role-badge--admin]="user.role === 'ADMIN'">{{ user.role }}</span></td>
+          <td>
+            <span class="status-badge" [class.status-badge--active]="user.enabled"
+                  [class.status-badge--inactive]="!user.enabled">
+              {{ user.enabled ? 'Actif' : 'Inactif' }}
+            </span>
+          </td>
+          <td>{{ user.createdAt ? (user.createdAt | date: 'dd/MM/yyyy') : '—' }}</td>
+          <td class="table__actions-col">
+            <ng-container *ngIf="pendingDeleteId !== user.id">
+              <button class="btn-link" type="button" (click)="openEditModal(user)">Modifier</button>
+              <button class="btn-link btn-link--danger" type="button" (click)="toggleDeleteConfirm(user.id)">Supprimer</button>
+            </ng-container>
+            <span class="delete-confirm" *ngIf="pendingDeleteId === user.id">
+              <span>Confirmer ?</span>
+              <button class="btn-link btn-link--danger" type="button" (click)="confirmDelete()">Oui</button>
+              <button class="btn-link" type="button" (click)="toggleDeleteConfirm(user.id)">Non</button>
+            </span>
+          </td>
+        </tr>
+        <tr class="user-detail-row" *ngIf="expandedUserId === user.id" [class.user-detail-row--visible]="true">
+          <td colspan="6">
+            <div class="user-detail">
+              <div>
+                <span class="user-detail__label">Date de naissance</span>
+                <span>{{ user.dateOfBirth ? (user.dateOfBirth | date: 'dd/MM/yyyy') : '—' }}</span>
+              </div>
+              <div>
+                <span class="user-detail__label">Téléphone</span>
+                <span>{{ user.phoneNumber ? '+216 ' + user.phoneNumber : '—' }}</span>
+              </div>
+              <div>
+                <span class="user-detail__label">Région</span>
+                <span>{{ regionLabel(user.region) || '—' }}</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+        </ng-container>
+        <tr *ngIf="filteredUsers.length === 0">
+          <td colspan="6" class="table__empty">Aucun utilisateur trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal" role="dialog" aria-modal="true" [attr.aria-labelledby]="'modal-title'" (click)="$event.stopPropagation()">
+    <div class="modal__header">
+      <h2 id="modal-title">{{ editMode ? 'Modifier l\'utilisateur' : 'Ajouter un utilisateur' }}</h2>
+      <button class="modal__close" type="button" (click)="closeModal()" aria-label="Fermer">×</button>
+    </div>
+
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="firstname">Prénom</label>
+          <input id="firstname" type="text" formControlName="firstname" />
+          <span class="error" *ngIf="userForm.get('firstname')?.touched && userForm.get('firstname')?.invalid">
+            Le prénom est obligatoire
+          </span>
+        </div>
+        <div class="form-field">
+          <label for="lastname">Nom</label>
+          <input id="lastname" type="text" formControlName="lastname" />
+          <span class="error" *ngIf="userForm.get('lastname')?.touched && userForm.get('lastname')?.invalid">
+            Le nom est obligatoire
+          </span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" />
+        <span class="error" *ngIf="userForm.get('email')?.touched && userForm.get('email')?.invalid">
+          Adresse email invalide
+        </span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="role">Rôle</label>
+          <select id="role" formControlName="role">
+            <option value="USER">Utilisateur</option>
+            <option value="ADMIN">Administrateur</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="password" *ngIf="!editMode">Mot de passe</label>
+          <label for="password" class="form-field__optional" *ngIf="editMode">Mot de passe (inchangé)</label>
+          <input id="password" type="password" formControlName="password" autocomplete="new-password"
+                 [attr.disabled]="editMode ? '' : null" />
+          <span class="error" *ngIf="!editMode && userForm.get('password')?.touched && userForm.get('password')?.invalid">
+            Le mot de passe doit contenir au moins 8 caractères
+          </span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="dateOfBirth">Date de naissance</label>
+          <input id="dateOfBirth" type="date" formControlName="dateOfBirth" />
+        </div>
+        <div class="form-field">
+          <label for="phoneNumber">Téléphone</label>
+          <input id="phoneNumber" type="tel" formControlName="phoneNumber" placeholder="55 123 456" />
+          <span class="error" *ngIf="userForm.get('phoneNumber')?.touched && userForm.get('phoneNumber')?.invalid">
+            Numéro invalide (mobile tunisien : 2, 4, 5 ou 9 suivi de 7 chiffres)
+          </span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="region">Région</label>
+        <select id="region" formControlName="region">
+          <option value="">—</option>
+          <option *ngFor="let region of regions" [value]="region.value">{{ region.label }}</option>
+        </select>
+      </div>
+
+      <div class="message error" *ngIf="formError" role="alert">{{ formError }}</div>
+
+      <div class="modal__footer">
+        <button class="btn-secondary" type="button" (click)="closeModal()">Annuler</button>
+        <button class="btn-primary" type="submit" [disabled]="isSaving">
+          {{ isSaving ? 'Enregistrement…' : (editMode ? 'Enregistrer' : 'Créer') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

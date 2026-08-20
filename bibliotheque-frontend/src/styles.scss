@@ -1,0 +1,44 @@
+// Styles globaux — thème bibliothèque
+
+@use './app/styles/variables' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100vh;
+}
+
+body {
+  font-family: $font-sans;
+  background-color: $color-ivory;
+  color: $color-charcoal;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: $font-serif;
+  color: $color-charcoal;
+}
+
+a {
+  color: $color-wine;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+button {
+  font-family: $font-sans;
+  cursor: pointer;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}

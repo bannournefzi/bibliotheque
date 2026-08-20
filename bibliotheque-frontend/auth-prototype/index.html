@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bibliothèque — Prototype d'authentification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="auth-scene" aria-hidden="true">
+    <div class="auth-scene__glow"></div>
+    <div class="auth-scene__dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="auth-scene__vignette"></div>
+  </div>
+
+  <main class="hub">
+    <h1 class="fade-up">La Bibliothèque</h1>
+    <p class="fade-up fade-up--d1">Prototype complet de l'expérience d'authentification — thème « bibliothèque numérique ».</p>
+    <nav class="hub__grid" aria-label="Pages du prototype">
+      <a class="hub__link" href="auth/login.html">Connexion</a>
+      <a class="hub__link" href="auth/register.html">Inscription</a>
+      <a class="hub__link" href="auth/forgot-password.html">Mot de passe oublié</a>
+      <a class="hub__link" href="auth/reset-password.html">Réinitialisation</a>
+      <a class="hub__link" href="auth/verify-email.html">Vérification email</a>
+      <a class="hub__link" href="auth/two-factor.html">Double authentification</a>
+    </nav>
+  </main>
+
+  <script src="js/animations.js"></script>
+</body>
+</html>

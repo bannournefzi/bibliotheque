@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Double authentification — Bibliothèque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+  <div class="auth-scene" aria-hidden="true">
+    <div class="auth-scene__glow"></div>
+    <div class="auth-scene__dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="auth-scene__vignette"></div>
+  </div>
+
+  <main class="auth-wrap">
+    <section class="auth-card fade-up" aria-labelledby="tf-title">
+      <div class="auth-brand">
+        <span class="auth-brand__mark">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V7a6 6 0 0 1 12 0v2"/>
+            <rect x="3" y="9" width="18" height="11" rx="2"/>
+            <circle cx="12" cy="14.5" r="1.6"/>
+          </svg>
+        </span>
+        <h1 id="tf-title">Vérification en deux étapes</h1>
+        <p class="auth-brand__sub">Saisissez le code à 6 chiffres reçu par email</p>
+      </div>
+
+      <form data-two-factor novalidate>
+        <div class="otp" role="group" aria-label="Code à 6 chiffres">
+          <input class="otp__input" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Chiffre 1">
+          <input class="otp__input" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 2">
+          <input class="otp__input" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 3">
+          <input class="otp__input" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 4">
+          <input class="otp__input" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 5">
+          <input class="otp__input" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 6">
+        </div>
+
+        <div class="auth-status" aria-live="polite"></div>
+
+        <button class="btn btn--primary" type="submit">Vérifier</button>
+
+        <p class="resend">
+          <span>Code non reçu ?</span>
+          <button type="button" id="tf-resend" aria-label="Renvoyer le code">Renvoyer</button>
+          <span class="resend__count" id="tf-resend-count" aria-live="polite"></span>
+        </p>
+
+        <p class="auth-footer">
+          <a href="login.html">← Retour à la connexion</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <div class="auth-book" role="presentation" aria-hidden="true">
+    <div class="auth-book__pages"><span class="auth-book__page"></span><span class="auth-book__page"></span></div>
+  </div>
+
+  <script src="../js/animations.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

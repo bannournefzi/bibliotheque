@@ -1,0 +1,170 @@
+<div class="page">
+  <div class="page__header">
+    <div>
+      <h1>Gestion des livres</h1>
+      <p class="page__subtitle">Ajoutez, modifiez et supprimez les ouvrages du catalogue.</p>
+    </div>
+    <button class="btn-primary" type="button" (click)="openCreateModal()">Ajouter un livre</button>
+  </div>
+
+  <div class="message error" *ngIf="errorMessage" role="alert">
+    {{ errorMessage }}
+  </div>
+  <div class="message success" *ngIf="successMessage" role="status">
+    {{ successMessage }}
+  </div>
+
+  <p class="table-hint" *ngIf="isLoading">Chargement…</p>
+
+  <div class="table-card" *ngIf="!isLoading">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Couverture</th>
+          <th>Titre</th>
+          <th>Auteur</th>
+          <th>Catégorie</th>
+          <th>ISBN</th>
+          <th>Quantité</th>
+          <th class="table__actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let book of books">
+          <td>
+            <img class="cover-thumb" [src]="coverUrl(book)" alt="Couverture de {{ book.title }}"
+                 *ngIf="book.coverImageUrl" />
+            <span class="cover-placeholder" *ngIf="!book.coverImageUrl" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 6c-1.8-1.4-4.2-2-7-2v14c2.8 0 5.2.6 7 2 1.8-1.4 4.2-2 7-2V4c-2.8 0-5.2.6-7 2z"/>
+                <path d="M12 6v14"/>
+              </svg>
+            </span>
+          </td>
+          <td class="table__title">{{ book.title }}</td>
+          <td>{{ book.author }}</td>
+          <td><span class="category-badge">{{ label(book.category) }}</span></td>
+          <td>{{ book.isbn || '—' }}</td>
+          <td>{{ book.quantity }}</td>
+          <td class="table__actions-col">
+            <ng-container *ngIf="pendingDeleteId !== book.id">
+              <button class="btn-link" type="button" (click)="openEditModal(book)">Modifier</button>
+              <button class="btn-link btn-link--danger" type="button" (click)="toggleDeleteConfirm(book.id)">Supprimer</button>
+            </ng-container>
+            <span class="delete-confirm" *ngIf="pendingDeleteId === book.id">
+              <span>Confirmer ?</span>
+              <button class="btn-link btn-link--danger" type="button" (click)="confirmDelete()">Oui</button>
+              <button class="btn-link" type="button" (click)="toggleDeleteConfirm(book.id)">Non</button>
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="books.length === 0">
+          <td colspan="7" class="table__empty">Aucun livre dans le catalogue.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal" role="dialog" aria-modal="true" [attr.aria-labelledby]="'modal-title'" (click)="$event.stopPropagation()">
+    <div class="modal__header">
+      <h2 id="modal-title">{{ editMode ? 'Modifier le livre' : 'Ajouter un livre' }}</h2>
+      <button class="modal__close" type="button" (click)="closeModal()" aria-label="Fermer">×</button>
+    </div>
+
+    <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="title">Titre</label>
+          <input id="title" type="text" formControlName="title" />
+          <span class="error" *ngIf="bookForm.get('title')?.touched && bookForm.get('title')?.invalid">
+            Le titre est obligatoire
+          </span>
+        </div>
+        <div class="form-field">
+          <label for="author">Auteur</label>
+          <input id="author" type="text" formControlName="author" />
+          <span class="error" *ngIf="bookForm.get('author')?.touched && bookForm.get('author')?.invalid">
+            L'auteur est obligatoire
+          </span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="category">Catégorie</label>
+          <select id="category" formControlName="category">
+            <option *ngFor="let category of categories" [value]="category.value">{{ category.label }}</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="isbn">ISBN</label>
+          <input id="isbn" type="text" formControlName="isbn" />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="description">Description</label>
+        <textarea id="description" formControlName="description" rows="3"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="publicationYear">Année de publication</label>
+          <input id="publicationYear" type="number" formControlName="publicationYear" min="1000" />
+          <span class="error" *ngIf="bookForm.get('publicationYear')?.touched && bookForm.get('publicationYear')?.invalid">
+            Année invalide (4 chiffres)
+          </span>
+        </div>
+        <div class="form-field">
+          <label for="publisher">Éditeur</label>
+          <input id="publisher" type="text" formControlName="publisher" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="language">Langue</label>
+          <input id="language" type="text" formControlName="language" />
+        </div>
+        <div class="form-field">
+          <label for="pageCount">Nombre de pages</label>
+          <input id="pageCount" type="number" formControlName="pageCount" min="1" />
+          <span class="error" *ngIf="bookForm.get('pageCount')?.touched && bookForm.get('pageCount')?.invalid">
+            Nombre invalide
+          </span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="quantity">Quantité</label>
+          <input id="quantity" type="number" formControlName="quantity" min="0" />
+          <span class="error" *ngIf="bookForm.get('quantity')?.touched && bookForm.get('quantity')?.invalid">
+            Quantité obligatoire et positive ou nulle
+          </span>
+        </div>
+        <div class="form-field">
+          <label for="cover">Couverture</label>
+          <input id="cover" type="file" accept="image/*" (change)="onCoverSelected($event)" />
+          <span class="hint">JPG, PNG, WebP ou GIF — 10 Mo max.</span>
+        </div>
+      </div>
+
+      <div class="cover-preview" *ngIf="coverPreview">
+        <img [src]="coverPreview" alt="Aperçu de la couverture" />
+      </div>
+
+      <div class="message error" *ngIf="formError" role="alert">{{ formError }}</div>
+
+      <div class="modal__footer">
+        <button class="btn-secondary" type="button" (click)="closeModal()">Annuler</button>
+        <button class="btn-primary" type="submit" [disabled]="isSaving">
+          {{ isSaving ? 'Enregistrement…' : (editMode ? 'Enregistrer' : 'Créer') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

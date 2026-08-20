@@ -1,0 +1,31 @@
+@use '../../../app/styles/variables' as *;
+
+@include auth-page;
+
+.status-loading {
+  display: flex;
+  justify-content: center;
+  padding: $spacing-sm 0;
+
+  .book-loader {
+    position: relative;
+    width: 30px;
+    height: 20px;
+    color: $color-gold-strong;
+
+    span {
+      position: absolute;
+      inset: 0;
+      border-radius: 2px;
+      background: currentColor;
+      opacity: 0.85;
+      transform-origin: left center;
+      animation: auth-page-turn 1.15s $ease-out infinite;
+
+      &:nth-child(2) {
+        animation-delay: 0.28s;
+        opacity: 0.5;
+      }
+    }
+  }
+}

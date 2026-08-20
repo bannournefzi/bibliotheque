@@ -1,0 +1,160 @@
+// ============================================================
+// Boutons, chargement, alertes
+// ============================================================
+@use 'variables' as *;
+@use 'animations' as *;
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: $r-sm;
+  border: 1px solid transparent;
+  font-family: $font-sans;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform $dur-fast $ease-out, box-shadow $dur-med $ease-out,
+    background $dur-med $ease-out, color $dur-med $ease-out;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  &--primary {
+    background: $color-navy-soft;
+    color: $color-ivory;
+    border-color: $color-gold-line;
+    box-shadow: $shadow-btn;
+
+    &:hover:not(:disabled) {
+      background: #23344C;
+      box-shadow: $shadow-btn-gold;
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $color-text-soft;
+    border-color: $color-border;
+
+    &:hover:not(:disabled) {
+      color: $color-text;
+      border-color: $color-gold;
+    }
+  }
+
+  &.is-loading {
+    pointer-events: none;
+  }
+}
+
+// --- Chargeur "spine de livre" ---
+.book-loader {
+  position: relative;
+  width: 30px;
+  height: 20px;
+
+  span {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.85;
+    transform-origin: left center;
+    animation: page-turn 1.15s $ease-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.28s;
+      opacity: 0.5;
+    }
+  }
+}
+
+// --- Alertes (erreur / succès) ---
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: $r-sm;
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  animation: alert-in $dur-med $ease-out;
+
+  svg {
+    flex: 0 0 auto;
+    margin-top: 1px;
+  }
+
+  &--error {
+    color: #8F3F35;
+    background: $color-error-soft;
+    border-color: $color-error-line;
+
+    svg { color: $color-error; }
+  }
+
+  &--success {
+    color: #3F6B4F;
+    background: $color-success-soft;
+    border-color: $color-success-line;
+
+    svg {
+      color: $color-success;
+      animation: check-pop $dur-med $ease-out;
+    }
+  }
+}
+
+.auth-status {
+  min-height: 1.2em;
+  margin-top: $sp-2;
+
+  &:empty {
+    display: none;
+  }
+}
+
+// --- État de vérification (page) ---
+.verify-state {
+  text-align: center;
+  padding: $sp-2 0;
+
+  &__icon {
+    margin: 0 auto $sp-2;
+    color: $color-gold;
+  }
+
+  p {
+    font-size: 0.92rem;
+    color: $color-text-soft;
+  }
+
+  &__email {
+    font-family: $font-serif;
+    font-size: 1.05rem;
+    color: $color-text;
+    margin-top: 2px;
+  }
+}

@@ -1,0 +1,355 @@
+@use '../../../../styles/variables' as *;
+
+.page {
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+
+    h1 {
+      font-family: $font-serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: $color-charcoal;
+    }
+  }
+
+  &__subtitle {
+    margin-top: 4px;
+    font-size: 0.9rem;
+    color: $color-charcoal-light;
+  }
+}
+
+.message {
+  border-radius: $radius-sm;
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  margin-bottom: $spacing-sm;
+
+  &.error {
+    background: $color-error-soft;
+    color: #8F3F35;
+    border: 1px solid $color-error-line;
+  }
+
+  &.success {
+    background: $color-success-soft;
+    color: #3F6B4F;
+    border: 1px solid $color-success-line;
+  }
+}
+
+.table-hint {
+  font-size: 0.9rem;
+  color: $color-charcoal-light;
+}
+
+.table-card {
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $color-white;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th {
+    text-align: left;
+    padding: 11px 14px;
+    background: #fafafa;
+    border-bottom: 1px solid $color-border;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: $color-charcoal-light;
+  }
+
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    color: $color-charcoal;
+    vertical-align: middle;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #fafbfc;
+  }
+
+  tbody tr:hover {
+    background: #f4f7fb;
+  }
+
+  &__actions-col {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  &__title {
+    font-weight: 600;
+  }
+
+  &__empty {
+    text-align: center;
+    color: $color-charcoal-light;
+    padding: $spacing-lg;
+  }
+}
+
+.cover-thumb {
+  width: 42px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  display: block;
+}
+
+.cover-placeholder {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 58px;
+  border-radius: 3px;
+  background: $color-accent-soft;
+  color: $color-accent;
+  font-size: 1rem;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: $color-accent-soft;
+  color: $color-accent;
+}
+
+.btn-link {
+  border: 0;
+  background: none;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 0.85rem;
+  color: $color-accent;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &--danger {
+    color: $color-error;
+  }
+}
+
+.delete-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: $color-charcoal-light;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: $radius-sm;
+  background: $color-accent;
+  color: $color-white;
+  font-family: $font-sans;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: $color-accent-dark;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-white;
+  color: $color-charcoal;
+  font-family: $font-sans;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #fafafa;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// --- Modale ---
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: $spacing-md;
+  background: rgba(20, 22, 26, 0.45);
+}
+
+.modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: $color-white;
+  border-radius: $radius-md;
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.3);
+  padding: $spacing-md;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-md;
+
+    h2 {
+      font-family: $font-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $color-charcoal;
+    }
+  }
+
+  &__close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: $radius-sm;
+    background: none;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: $color-charcoal-light;
+    cursor: pointer;
+
+    &:hover {
+      background: #f2f2f2;
+      color: $color-charcoal;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: $spacing-xs;
+    margin-top: $spacing-md;
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-sm;
+}
+
+.form-field {
+  margin-bottom: $spacing-sm;
+
+  label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: $color-charcoal;
+    margin-bottom: 6px;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    font-family: $font-sans;
+    font-size: 0.9rem;
+    color: $color-charcoal;
+    background: $color-white;
+
+    &:focus {
+      outline: none;
+      border-color: $color-accent;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .error {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.78rem;
+    color: $color-error;
+  }
+
+  .hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.78rem;
+    color: $color-charcoal-light;
+  }
+}
+
+.cover-preview {
+  margin: $spacing-xs 0 $spacing-sm;
+
+  img {
+    max-height: 140px;
+    border-radius: $radius-sm;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  }
+}
+
+@media (max-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .page__header {
+    flex-direction: column;
+  }
+}

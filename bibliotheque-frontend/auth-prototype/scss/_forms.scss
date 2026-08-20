@@ -1,0 +1,266 @@
+// ============================================================
+// Formulaires : champs flottants, mot de passe, OTP, checkbox
+// ============================================================
+@use 'variables' as *;
+@use 'animations' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-2;
+}
+
+.field {
+  position: relative;
+  padding-top: 4px;
+
+  &__input {
+    width: 100%;
+    padding: 14px 44px 12px 2px;
+    border: 0;
+    border-bottom: 1px solid $color-border;
+    border-radius: 0;
+    background: transparent;
+    color: $color-text;
+    font-family: $font-sans;
+    font-size: 0.98rem;
+    transition: border-color $dur-med $ease-soft;
+
+    &::placeholder {
+      color: transparent;
+    }
+
+    &:hover {
+      border-color: darken($color-border, 12%);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-gold;
+      box-shadow: 0 1px 0 0 $color-gold;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &:not(:placeholder-shown) + .field__label,
+    &:focus + .field__label {
+      transform: translateY(-2.05em) scale(0.8);
+      color: $color-gold;
+    }
+  }
+
+  &__label {
+    position: absolute;
+    top: 18px;
+    left: 2px;
+    color: $color-text-soft;
+    font-size: 0.95rem;
+    pointer-events: none;
+    transform-origin: left center;
+    transition: transform $dur-med $ease-out, color $dur-med $ease-out;
+  }
+
+  &__hint,
+  &__error {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.8rem;
+  }
+
+  &__hint { color: $color-text-soft; }
+
+  &__error {
+    color: $color-error;
+    animation: alert-in $dur-med $ease-out;
+  }
+
+  &.is-invalid {
+    .field__input {
+      border-color: $color-error;
+
+      &:focus {
+        border-color: $color-error;
+        box-shadow: 0 1px 0 0 $color-error;
+      }
+    }
+
+    .field__label {
+      color: $color-error;
+    }
+  }
+}
+
+// --- Toggle de visibilité du mot de passe ---
+.field__toggle {
+  position: absolute;
+  right: 0;
+  top: 13px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: $color-text-soft;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: color $dur-fast $ease-soft;
+
+  &:hover {
+    color: $color-text;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  svg {
+    transition: transform $dur-med $ease-out, opacity $dur-fast $ease-soft;
+  }
+
+  .icon-hidden {
+    position: absolute;
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  &[aria-pressed='true'] {
+    .icon-shown  { opacity: 0; transform: scale(0.6); }
+    .icon-hidden { opacity: 1; transform: scale(1); }
+  }
+}
+
+// --- Checkbox (CGU) ---
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: $color-text-soft;
+  cursor: pointer;
+
+  input[type='checkbox'] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    flex: 0 0 auto;
+    border: 1px solid $color-border;
+    border-radius: 5px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: border-color $dur-fast, background $dur-fast, box-shadow $dur-fast;
+
+    &::after {
+      content: '';
+      width: 9px;
+      height: 5px;
+      border: 0;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) scale(0);
+      transition: transform $dur-med $ease-out;
+    }
+
+    &:checked {
+      background: $color-navy-soft;
+      border-color: $color-navy-soft;
+
+      &::after { transform: rotate(-45deg) scale(1); }
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  a {
+    color: $color-gold-strong;
+  }
+}
+
+// --- OTP (6 chiffres) ---
+.otp {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+
+  &__input {
+    width: 46px;
+    height: 58px;
+    text-align: center;
+    font-family: $font-serif;
+    font-size: 1.4rem;
+    color: $color-text;
+    border: 1px solid $color-border;
+    border-radius: $r-sm;
+    background: #fff;
+    transition: transform $dur-fast $ease-out, border-color $dur-fast, box-shadow $dur-fast;
+
+    &:focus {
+      outline: none;
+      border-color: $color-gold;
+      box-shadow: 0 0 0 3px rgba(194, 164, 108, 0.18);
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &.is-filled {
+      border-color: $color-gold-line;
+      background: #FBFAF5;
+    }
+  }
+
+  &--error &__input {
+    border-color: $color-error;
+
+    &:focus {
+      border-color: $color-error;
+      box-shadow: 0 0 0 3px rgba(180, 87, 78, 0.14);
+    }
+  }
+}
+
+// --- Compteur / renvoi ---
+.resend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: $sp-2;
+  font-size: 0.875rem;
+  color: $color-text-soft;
+
+  button {
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    color: $color-gold-strong;
+    cursor: pointer;
+
+    &:hover { text-decoration: underline; }
+
+    &:disabled {
+      color: $color-mist;
+      cursor: default;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__count {
+    font-variant-numeric: tabular-nums;
+    color: $color-text-soft;
+  }
+}

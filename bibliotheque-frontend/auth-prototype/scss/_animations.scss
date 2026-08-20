@@ -1,0 +1,55 @@
+// ============================================================
+// Keyframes & micro-animations
+// ============================================================
+@use 'variables' as *;
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes alert-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dust-drift {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  10%  { opacity: 0.5; }
+  50%  { transform: translate3d(var(--dx, 18px), var(--dy, -30px), 0); opacity: 0.35; }
+  90%  { opacity: 0.5; }
+  100% { transform: translate3d(calc(var(--dx, 18px) * 2), calc(var(--dy, -30px) * 1.6), 0); opacity: 0; }
+}
+
+@keyframes page-turn {
+  0%   { transform: rotateY(0deg); }
+  45%  { transform: rotateY(-78deg); }
+  55%  { transform: rotateY(-78deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+@keyframes book-open {
+  0%   { transform: rotateY(0deg); opacity: 0; }
+  18%  { opacity: 1; }
+  100% { transform: rotateY(-108deg); opacity: 0; }
+}
+
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.8; }
+  50%      { opacity: 1; }
+}
+
+@keyframes check-pop {
+  0%   { transform: scale(0.6); opacity: 0; }
+  60%  { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+// Micro-animations réutilisables
+.fade-up {
+  animation: fade-up $dur-slow $ease-out both;
+}
+
+.fade-up--d1 { animation-delay: 80ms; }
+.fade-up--d2 { animation-delay: 160ms; }
+.fade-up--d3 { animation-delay: 240ms; }
