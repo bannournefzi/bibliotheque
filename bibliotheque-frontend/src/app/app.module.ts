@@ -20,6 +20,7 @@ import { UserManagementComponent } from './pages/dashboard/admin-dashboard/user-
 import { BookManagementComponent } from './pages/dashboard/admin-dashboard/book-management/book-management.component';
 import { BookCatalogComponent } from './pages/dashboard/user-dashboard/book-catalog/book-catalog.component';
 import { AuthInterceptor } from './core/interceptors/auth.interceptor';
+import { MyReservationsComponent } from './my-reservations-component/my-reservations-component.component';
 
 @NgModule({
   declarations: [
@@ -37,7 +38,8 @@ import { AuthInterceptor } from './core/interceptors/auth.interceptor';
     UserDashboardComponent,
     UserManagementComponent,
     BookManagementComponent,
-    BookCatalogComponent
+    BookCatalogComponent,
+    MyReservationsComponent
   ],
   imports: [
     BrowserModule,

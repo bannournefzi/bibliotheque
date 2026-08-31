@@ -15,6 +15,7 @@ import { BookManagementComponent } from './pages/dashboard/admin-dashboard/book-
 import { BookCatalogComponent } from './pages/dashboard/user-dashboard/book-catalog/book-catalog.component';
 import { AuthGuard } from './core/guards/auth.guard';
 import { RoleGuard } from './core/guards/role.guard';
+import { MyReservationsComponent } from './my-reservations-component/my-reservations-component.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -42,10 +43,11 @@ const routes: Routes = [
     canActivate: [AuthGuard, RoleGuard],
     data: { roles: ['USER'] },
     children: [
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard', component: UserDashboardComponent },
-      { path: 'books', component: BookCatalogComponent }
-    ]
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  { path: 'dashboard', component: UserDashboardComponent },
+  { path: 'books', component: BookCatalogComponent },
+  { path: 'reservations', component: MyReservationsComponent }
+]
   },
   { path: '**', redirectTo: '/login' }
 ];

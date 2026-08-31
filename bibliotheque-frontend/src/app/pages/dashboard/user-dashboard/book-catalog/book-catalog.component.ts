@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Book, BOOK_CATEGORIES, Category, categoryLabel } from '../../../../models/book.model';
 import { BookService } from '../../../../services/book.service';
+import { ReservationService } from '../../../../services/ReservationService';
 
 @Component({
   selector: 'app-book-catalog',
@@ -20,7 +21,15 @@ export class BookCatalogComponent implements OnInit {
   selectedBook: Book | null = null;
   searchTimer: any;
 
-  constructor(private bookService: BookService) {}
+  reservingBookId: number | null = null;
+  reservedBookIds = new Set<number>();
+  reservationError = '';
+  reservationSuccess = '';
+
+  constructor(
+  private bookService: BookService,
+  private reservationService: ReservationService // ajoute cette injection
+) {}
 
   ngOnInit(): void {
     this.loadBooks();
@@ -41,6 +50,30 @@ export class BookCatalogComponent implements OnInit {
       }
     });
   }
+
+  reserveBook(book: Book): void {
+  this.reservationError = '';
+  this.reservationSuccess = '';
+  this.reservingBookId = book.id;
+
+  this.reservationService.reserveBook(book.id).subscribe({
+    next: (reservation) => {
+      this.reservedBookIds.add(book.id);
+      this.reservingBookId = null;
+      this.reservationSuccess =
+        reservation.status === 'PRETE_A_RECUPERER'
+          ? `"${book.title}" est réservé — disponible dès maintenant !`
+          : `"${book.title}" est en liste d'attente, vous serez notifié.`;
+      setTimeout(() => (this.reservationSuccess = ''), 4000);
+    },
+    error: (err) => {
+      this.reservingBookId = null;
+      this.reservationError =
+        err?.error?.message || 'Impossible de réserver ce livre pour le moment.';
+      setTimeout(() => (this.reservationError = ''), 4000);
+    },
+  });
+}
 
   onSearchChange(): void {
     clearTimeout(this.searchTimer);

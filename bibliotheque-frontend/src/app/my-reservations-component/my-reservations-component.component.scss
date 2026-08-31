@@ -1,0 +1,304 @@
+@use '../styles/variables' as *;
+// ajuste le chemin relatif selon la profondeur réelle du fichier dans ton arborescence
+
+.reservations-page {
+  padding: $spacing-lg;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: $spacing-xl;
+
+  h1 {
+    font-family: $font-serif;
+    font-size: 1.9rem;
+    color: $color-charcoal;
+    margin: 0 0 6px;
+  }
+
+  p {
+    color: $color-charcoal-light;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+// ---- États : chargement / erreur / vide ----
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 24px;
+  border-radius: 16px;
+  background: $color-paper;
+  border: 1px solid $color-border;
+}
+
+.state--loading {
+  gap: 14px;
+  color: $color-charcoal-light;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid rgba($color-accent, 0.2);
+  border-top-color: $color-accent;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.state--error {
+  color: $color-error;
+  gap: 12px;
+
+  .btn-retry {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid $color-error;
+    background: transparent;
+    color: $color-error;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 160ms ease;
+
+    &:hover { background: rgba($color-error, 0.06); }
+  }
+}
+
+.state--empty {
+  gap: 8px;
+
+  .empty-icon {
+    font-size: 2.6rem;
+    margin-bottom: 6px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: $color-charcoal;
+  }
+
+  p {
+    margin: 0;
+    color: $color-charcoal-light;
+    font-size: 0.9rem;
+  }
+}
+
+// ---- Liste des réservations ----
+
+.reservation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reservation-card {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 18px;
+  border-radius: 14px;
+  background: $color-white;
+  border: 1px solid $color-border;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+
+  &:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    transform: translateY(-1px);
+  }
+}
+
+.reservation-card__cover {
+  flex-shrink: 0;
+  width: 64px;
+  height: 90px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: $color-ivory;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cover-placeholder {
+    font-size: 1.6rem;
+    opacity: 0.4;
+  }
+}
+
+.reservation-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.reservation-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: $color-charcoal;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.author {
+  margin: 2px 0 10px;
+  font-size: 0.85rem;
+  color: $color-charcoal-light;
+}
+
+.reservation-meta {
+  margin: 0;
+  display: flex;
+  gap: 4px;
+  flex-direction: column;
+
+  dt {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: $color-charcoal-light;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.88rem;
+    color: $color-charcoal;
+
+    &.highlight {
+      color: $color-accent;
+      font-weight: 600;
+    }
+  }
+}
+
+// ---- Badges de statut ----
+
+.badge {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge--waiting {
+  background: rgba(180, 140, 30, 0.12);
+  color: #9a7a1f;
+}
+
+.badge--ready {
+  background: rgba(31, 107, 58, 0.12);
+  color: $color-success;
+}
+
+.badge--active {
+  background: rgba($color-accent, 0.12);
+  color: $color-accent-dark;
+}
+
+.badge--done {
+  background: rgba(100, 100, 100, 0.1);
+  color: #666;
+}
+
+.badge--cancelled {
+  background: rgba($color-error, 0.1);
+  color: $color-error;
+}
+
+// ---- Actions ----
+
+.reservation-card__actions {
+  flex-shrink: 0;
+}
+
+.btn-cancel {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid $color-border;
+  background: transparent;
+  color: $color-charcoal-light;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+
+  &:hover:not(:disabled) {
+    border-color: $color-error;
+    color: $color-error;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.confirm-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: $color-charcoal-light;
+
+  button {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .btn-confirm-yes {
+    background: $color-error;
+    color: #fff;
+
+    &:disabled { opacity: 0.6; cursor: not-allowed; }
+  }
+
+  .btn-confirm-no {
+    background: transparent;
+    color: $color-charcoal-light;
+    border: 1px solid $color-border;
+  }
+}
+
+// ---- Responsive ----
+
+@media (max-width: 640px) {
+  .reservation-card {
+    flex-wrap: wrap;
+  }
+
+  .reservation-card__actions {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
+}

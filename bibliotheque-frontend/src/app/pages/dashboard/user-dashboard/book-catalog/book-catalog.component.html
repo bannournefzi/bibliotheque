@@ -1,116 +1,463 @@
 <div class="page">
+
+  <!-- Toast succès -->
+  <div
+    class="toast toast--success"
+    *ngIf="reservationSuccess"
+    role="alert"
+  >
+    {{ reservationSuccess }}
+  </div>
+
+  <!-- Toast erreur -->
+  <div
+    class="toast toast--error"
+    *ngIf="reservationError"
+    role="alert"
+  >
+    {{ reservationError }}
+  </div>
+
+  <!-- Header -->
   <div class="page__header">
     <div>
       <h1>Catalogue</h1>
-      <p class="page__subtitle">Parcourez les ouvrages disponibles à la bibliothèque.</p>
+      <p class="page__subtitle">
+        Parcourez les ouvrages disponibles à la bibliothèque.
+      </p>
     </div>
   </div>
 
-  <div class="message error" *ngIf="errorMessage" role="alert">
+  <!-- Error message -->
+  <div
+    class="message error"
+    *ngIf="errorMessage"
+    role="alert"
+  >
     {{ errorMessage }}
   </div>
 
+  <!-- Search & filters -->
   <div class="toolbar">
+
     <div class="toolbar__search">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <line
+          x1="21"
+          y1="21"
+          x2="16.65"
+          y2="16.65"
+        ></line>
       </svg>
-      <input type="search" placeholder="Rechercher un titre ou un auteur…"
-             [(ngModel)]="searchTerm" (input)="onSearchChange()"
-             aria-label="Rechercher un livre" />
+
+      <input
+        type="search"
+        placeholder="Rechercher un titre ou un auteur…"
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+        aria-label="Rechercher un livre"
+      />
     </div>
-    <select class="toolbar__select" [(ngModel)]="selectedCategory" (change)="onCategoryChange()"
-            aria-label="Filtrer par catégorie">
+
+    <select
+      class="toolbar__select"
+      [(ngModel)]="selectedCategory"
+      (change)="onCategoryChange()"
+      aria-label="Filtrer par catégorie"
+    >
       <option value="">Toutes les catégories</option>
-      <option *ngFor="let category of categories" [value]="category.value">{{ category.label }}</option>
+
+      <option
+        *ngFor="let category of categories"
+        [value]="category.value"
+      >
+        {{ category.label }}
+      </option>
     </select>
-    <button class="btn-clear" type="button" (click)="clearFilters()"
-            *ngIf="searchTerm || selectedCategory">Réinitialiser</button>
+
+    <button
+      class="btn-clear"
+      type="button"
+      (click)="clearFilters()"
+      *ngIf="searchTerm || selectedCategory"
+    >
+      Réinitialiser
+    </button>
+
   </div>
 
-  <p class="table-hint" *ngIf="isLoading">Chargement…</p>
+  <!-- Loading -->
+  <p
+    class="table-hint"
+    *ngIf="isLoading"
+  >
+    Chargement…
+  </p>
 
-  <div class="catalog-grid" *ngIf="!isLoading && books.length > 0">
-    <article class="book-card" *ngFor="let book of books" (click)="openDetail(book)">
+  <!-- Catalogue -->
+  <div
+    class="catalog-grid"
+    *ngIf="!isLoading && books.length > 0"
+  >
+
+    <!-- Book card -->
+    <article
+      class="book-card"
+      *ngFor="let book of books"
+      (click)="openDetail(book)"
+    >
+
+      <!-- Cover -->
       <div class="book-card__cover">
-        <img [src]="coverUrl(book)" [alt]="'Couverture de ' + book.title" *ngIf="book.coverImageUrl" />
-        <span class="book-card__placeholder" *ngIf="!book.coverImageUrl" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 6c-1.8-1.4-4.2-2-7-2v14c2.8 0 5.2.6 7 2 1.8-1.4 4.2-2 7-2V4c-2.8 0-5.2.6-7 2z"/>
-            <path d="M12 6v14"/>
+
+        <img
+          [src]="coverUrl(book)"
+          [alt]="'Couverture de ' + book.title"
+          *ngIf="book.coverImageUrl"
+        />
+
+        <span
+          class="book-card__placeholder"
+          *ngIf="!book.coverImageUrl"
+          aria-hidden="true"
+        >
+          <svg
+            width="34"
+            height="34"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M12 6c-1.8-1.4-4.2-2-7-2v14c2.8 0 5.2.6 7 2
+                 1.8-1.4 4.2-2 7-2V4c-2.8 0-5.2.6-7 2z"
+            />
+            <path d="M12 6v14" />
           </svg>
         </span>
+
       </div>
+
+      <!-- Book information -->
       <div class="book-card__body">
-        <h2 class="book-card__title">{{ book.title }}</h2>
-        <p class="book-card__author">{{ book.author }}</p>
-        <span class="book-card__category">{{ label(book.category) }}</span>
+
+        <h2 class="book-card__title">
+          {{ book.title }}
+        </h2>
+
+        <p class="book-card__author">
+          {{ book.author }}
+        </p>
+
+        <span class="book-card__category">
+          {{ label(book.category) }}
+        </span>
+
+        <!-- Availability -->
+        <div class="book-card__availability">
+
+          <span
+            class="stock-badge"
+            [class.stock-badge--out]="book.quantity === 0"
+          >
+            {{
+              book.quantity === 0
+                ? 'Indisponible'
+                : book.quantity + ' exemplaire(s)'
+            }}
+          </span>
+
+        </div>
+
+        <!-- Reservation button -->
+        <button
+          type="button"
+          class="btn-reserve"
+          [disabled]="
+            reservingBookId === book.id ||
+            reservedBookIds.has(book.id)
+          "
+          (click)="$event.stopPropagation(); reserveBook(book)"
+        >
+
+          <!-- Reservation en cours -->
+          <span
+            *ngIf="reservingBookId === book.id"
+          >
+            Réservation…
+          </span>
+
+          <!-- Déjà réservé -->
+          <span
+            *ngIf="
+              reservingBookId !== book.id &&
+              reservedBookIds.has(book.id)
+            "
+          >
+            ✓ Réservé
+          </span>
+
+          <!-- Livre disponible -->
+          <span
+            *ngIf="
+              reservingBookId !== book.id &&
+              !reservedBookIds.has(book.id) &&
+              book.quantity > 0
+            "
+          >
+            Réserver
+          </span>
+
+          <!-- Livre indisponible -->
+          <span
+            *ngIf="
+              reservingBookId !== book.id &&
+              !reservedBookIds.has(book.id) &&
+              book.quantity === 0
+            "
+          >
+            Rejoindre la liste d'attente
+          </span>
+
+        </button>
+
       </div>
+
     </article>
+
   </div>
 
-  <div class="empty-state" *ngIf="!isLoading && books.length === 0">
-    <p>Aucun livre ne correspond à votre recherche.</p>
-    <button class="btn-clear" type="button" (click)="clearFilters()">Réinitialiser les filtres</button>
+  <!-- Empty state -->
+  <div
+    class="empty-state"
+    *ngIf="!isLoading && books.length === 0"
+  >
+    <p>
+      Aucun livre ne correspond à votre recherche.
+    </p>
+
+    <button
+      class="btn-clear"
+      type="button"
+      (click)="clearFilters()"
+    >
+      Réinitialiser les filtres
+    </button>
   </div>
+
 </div>
 
-<div class="modal-backdrop" *ngIf="selectedBook" (click)="closeDetail()">
-  <div class="detail-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+
+<!-- ========================================================= -->
+<!-- BOOK DETAIL MODAL -->
+<!-- ========================================================= -->
+
+<div
+  class="modal-backdrop"
+  *ngIf="selectedBook"
+  (click)="closeDetail()"
+>
+
+  <div
+    class="detail-modal"
+    role="dialog"
+    aria-modal="true"
+    (click)="$event.stopPropagation()"
+  >
+
+    <!-- Cover -->
     <div class="detail-modal__cover">
-      <img [src]="coverUrl(selectedBook)" [alt]="'Couverture de ' + selectedBook.title" *ngIf="selectedBook.coverImageUrl" />
-      <span class="detail-modal__placeholder" *ngIf="!selectedBook.coverImageUrl" aria-hidden="true">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 6c-1.8-1.4-4.2-2-7-2v14c2.8 0 5.2.6 7 2 1.8-1.4 4.2-2 7-2V4c-2.8 0-5.2.6-7 2z"/>
-          <path d="M12 6v14"/>
+
+      <img
+        [src]="coverUrl(selectedBook)"
+        [alt]="'Couverture de ' + selectedBook.title"
+        *ngIf="selectedBook.coverImageUrl"
+      />
+
+      <span
+        class="detail-modal__placeholder"
+        *ngIf="!selectedBook.coverImageUrl"
+        aria-hidden="true"
+      >
+        <svg
+          width="48"
+          height="48"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M12 6c-1.8-1.4-4.2-2-7-2v14c2.8 0 5.2.6 7 2
+               1.8-1.4 4.2-2-7-2V4c2.8 0 5.2.6 7 2z"
+          />
+          <path d="M12 6v14" />
         </svg>
       </span>
-    </div>
-    <div class="detail-modal__body">
-      <div class="detail-modal__header">
-        <h2>{{ selectedBook.title }}</h2>
-        <button class="detail-modal__close" type="button" (click)="closeDetail()" aria-label="Fermer">×</button>
-      </div>
-      <p class="detail-modal__author">{{ selectedBook.author }}</p>
-      <span class="detail-modal__category">{{ label(selectedBook.category) }}</span>
 
-      <p class="detail-modal__description" *ngIf="selectedBook.description">
+    </div>
+
+    <!-- Details -->
+    <div class="detail-modal__body">
+
+      <!-- Header -->
+      <div class="detail-modal__header">
+
+        <h2>
+          {{ selectedBook.title }}
+        </h2>
+
+        <button
+          class="detail-modal__close"
+          type="button"
+          (click)="closeDetail()"
+          aria-label="Fermer"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <!-- Author -->
+      <p class="detail-modal__author">
+        {{ selectedBook.author }}
+      </p>
+
+      <!-- Category -->
+      <span class="detail-modal__category">
+        {{ label(selectedBook.category) }}
+      </span>
+
+      <!-- Description -->
+      <p
+        class="detail-modal__description"
+        *ngIf="selectedBook.description"
+      >
         {{ selectedBook.description }}
       </p>
 
+      <!-- Metadata -->
       <dl class="detail-modal__meta">
+
         <div *ngIf="selectedBook.isbn">
           <dt>ISBN</dt>
           <dd>{{ selectedBook.isbn }}</dd>
         </div>
+
         <div *ngIf="selectedBook.publicationYear">
           <dt>Année</dt>
           <dd>{{ selectedBook.publicationYear }}</dd>
         </div>
+
         <div *ngIf="selectedBook.publisher">
           <dt>Éditeur</dt>
           <dd>{{ selectedBook.publisher }}</dd>
         </div>
+
         <div *ngIf="selectedBook.language">
           <dt>Langue</dt>
           <dd>{{ selectedBook.language }}</dd>
         </div>
+
         <div *ngIf="selectedBook.pageCount">
           <dt>Pages</dt>
           <dd>{{ selectedBook.pageCount }}</dd>
         </div>
+
+        <!-- Availability -->
         <div>
           <dt>Disponibilité</dt>
+
           <dd>
-            <span class="stock-badge" [class.stock-badge--out]="selectedBook.quantity === 0">
-              {{ selectedBook.quantity === 0 ? 'Indisponible' : selectedBook.quantity + ' exemplaire(s)' }}
+            <span
+              class="stock-badge"
+              [class.stock-badge--out]="selectedBook.quantity === 0"
+            >
+              {{
+                selectedBook.quantity === 0
+                  ? 'Indisponible'
+                  : selectedBook.quantity + ' exemplaire(s)'
+              }}
             </span>
           </dd>
         </div>
+
       </dl>
+
+      <!-- Reservation from modal -->
+      <div class="detail-modal__actions">
+
+        <button
+          type="button"
+          class="btn-reserve"
+          [disabled]="
+            reservingBookId === selectedBook.id ||
+            reservedBookIds.has(selectedBook.id)
+          "
+          (click)="reserveBook(selectedBook)"
+        >
+
+          <!-- En cours -->
+          <span
+            *ngIf="reservingBookId === selectedBook.id"
+          >
+            Réservation…
+          </span>
+
+          <!-- Déjà réservé -->
+          <span
+            *ngIf="
+              reservingBookId !== selectedBook.id &&
+              reservedBookIds.has(selectedBook.id)
+            "
+          >
+            ✓ Réservé
+          </span>
+
+          <!-- Disponible -->
+          <span
+            *ngIf="
+              reservingBookId !== selectedBook.id &&
+              !reservedBookIds.has(selectedBook.id) &&
+              selectedBook.quantity > 0
+            "
+          >
+            Réserver
+          </span>
+
+          <!-- Liste d'attente -->
+          <span
+            *ngIf="
+              reservingBookId !== selectedBook.id &&
+              !reservedBookIds.has(selectedBook.id) &&
+              selectedBook.quantity === 0
+            "
+          >
+            Rejoindre la liste d'attente
+          </span>
+
+        </button>
+
+      </div>
+
     </div>
+
   </div>
+
 </div>

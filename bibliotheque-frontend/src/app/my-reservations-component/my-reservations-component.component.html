@@ -1,0 +1,85 @@
+<p>my-reservations-component works!</p>
+<div class="reservations-page">
+  <header class="page-header">
+    <h1>Mes réservations</h1>
+    <p>Suivez l'état de vos livres réservés et gérez vos emprunts.</p>
+  </header>
+
+  <div class="state state--loading" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <span>Chargement de vos réservations…</span>
+  </div>
+
+  <div class="state state--error" *ngIf="!isLoading && errorMessage">
+    <span>{{ errorMessage }}</span>
+    <button class="btn-retry" (click)="loadReservations()">Réessayer</button>
+  </div>
+
+  <div class="state state--empty" *ngIf="!isLoading && !errorMessage && reservations.length === 0">
+    <div class="empty-icon">📚</div>
+    <h2>Aucune réservation pour le moment</h2>
+    <p>Parcourez le catalogue pour réserver votre prochain livre.</p>
+  </div>
+
+  <div class="reservation-list" *ngIf="!isLoading && reservations.length > 0">
+    <article class="reservation-card" *ngFor="let r of reservations">
+      <div class="reservation-card__cover">
+        <img
+  *ngIf="r.bookCoverImageUrl"
+  [src]="coverUrl(r.bookCoverImageUrl)"
+  [alt]="r.bookTitle"
+/>
+        <div class="cover-placeholder" *ngIf="!r.bookCoverImageUrl">📖</div>
+      </div>
+
+      <div class="reservation-card__body">
+        <div class="reservation-card__top">
+          <h3>{{ r.bookTitle }}</h3>
+          <span class="badge" [ngClass]="statusClass(r.status)">
+            {{ statusLabels[r.status] }}
+          </span>
+        </div>
+        <p class="author">{{ r.bookAuthor }}</p>
+
+        <dl class="reservation-meta">
+          <div *ngIf="r.status === 'EN_ATTENTE'">
+            <dt>En attente depuis</dt>
+            <dd>{{ r.reservationDate | date:'dd MMM yyyy' }}</dd>
+          </div>
+          <div *ngIf="r.status === 'PRETE_A_RECUPERER'">
+            <dt>À récupérer avant le</dt>
+            <dd class="highlight">{{ r.expirationDate | date:'dd MMM yyyy' }}</dd>
+          </div>
+          <div *ngIf="r.status === 'RECUPEREE'">
+            <dt>À rendre avant le</dt>
+            <dd class="highlight">{{ r.returnDueDate | date:'dd MMM yyyy' }}</dd>
+          </div>
+          <div *ngIf="r.status === 'RETOURNEE'">
+            <dt>Rendu le</dt>
+            <dd>{{ r.returnedDate | date:'dd MMM yyyy' }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="reservation-card__actions" *ngIf="canCancel(r)">
+        <ng-container *ngIf="confirmingCancelId !== r.id; else confirmBlock">
+          <button
+            class="btn-cancel"
+            (click)="askCancelConfirmation(r.id)"
+            [disabled]="cancellingId === r.id">
+            Annuler
+          </button>
+        </ng-container>
+        <ng-template #confirmBlock>
+          <div class="confirm-inline">
+            <span>Confirmer ?</span>
+            <button class="btn-confirm-yes" (click)="confirmCancel(r.id)" [disabled]="cancellingId === r.id">
+              {{ cancellingId === r.id ? '...' : 'Oui' }}
+            </button>
+            <button class="btn-confirm-no" (click)="dismissCancelConfirmation()">Non</button>
+          </div>
+        </ng-template>
+      </div>
+    </article>
+  </div>
+</div>
